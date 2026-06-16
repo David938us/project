@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Profile | CSC 102</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:  #0D1B2A;
+      --ink:   #1A2B3C;
+      --sky:   #4A90D9;
+      --frost: #C8DFF5;
+      --cream: #F7F4EF;
+      --gold:  #E8B84B;
+      --muted: #7A8FA6;
+      --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+    /* HERO */
+    .hero { background: var(--navy); color: var(--white); padding: 72px 24px 60px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 30%, rgba(74,144,217,0.18) 0%, transparent 65%), radial-gradient(ellipse at 20% 80%, rgba(232,184,75,0.10) 0%, transparent 55%); pointer-events: none; }
+    .avatar { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--gold); background: var(--ink); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; position: relative; z-index: 1; }
+    .hero h1 { font-family: 'Lora', serif; font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.5px; position: relative; z-index: 1; min-height: 1.2em; }
+    .hero .subtitle { margin-top: 8px; color: var(--frost); font-size: 0.95rem; letter-spacing: 0.8px; text-transform: uppercase; position: relative; z-index: 1; }
+    .badge { display: inline-block; margin-top: 18px; padding: 6px 16px; border: 1px solid var(--gold); border-radius: 20px; color: var(--gold); font-size: 0.78rem; letter-spacing: 1.2px; text-transform: uppercase; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav { background: var(--white); border-bottom: 1px solid #DDE4EC; display: flex; justify-content: center; position: sticky; top: 0; z-index: 100; }
+    nav a { padding: 14px 22px; font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    nav a:hover { color: var(--sky); border-bottom-color: var(--sky); }
+
+    /* SECTIONS */
+    section { padding: 56px 24px; max-width: 780px; margin: 0 auto; }
+    section + section { border-top: 1px solid #DDE4EC; }
+    .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--sky); margin-bottom: 10px; }
+    h2 { font-family: 'Lora', serif; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; color: var(--navy); margin-bottom: 20px; line-height: 1.3; }
+    p { font-size: 0.97rem; line-height: 1.75; color: #3A4F63; margin-bottom: 14px; }
+
+    /* INPUT FORM */
+    .input-form { background: var(--white); border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; margin-bottom: 28px; }
+    .input-form h3 { font-family: 'Lora', serif; font-size: 1rem; color: var(--navy); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+    .input-form h3 span { font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sky); background: var(--frost); padding: 3px 9px; border-radius: 20px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
+    .field input {
+      padding: 10px 14px;
+      border: 1.5px solid #DDE4EC;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      color: var(--navy);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(74,144,217,0.15); }
+    .field input::placeholder { color: #AABCCE; }
+    .btn-apply {
+      margin-top: 18px;
+      padding: 11px 28px;
+      background: var(--sky);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-apply:hover { background: #3A7EC4; }
+    .btn-apply:active { transform: scale(0.97); }
+
+    /* INFO GRID */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 8px; }
+    .info-card { background: var(--white); border: 1px solid #DDE4EC; border-radius: 10px; padding: 20px; }
+    .info-card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 6px; }
+    .info-card .value { font-size: 1rem; font-weight: 600; color: var(--navy); word-break: break-word; }
+    .info-card .value.empty { color: #AABCCE; font-weight: 400; font-style: italic; }
+
+    /* COURSES */
+    .course-list { list-style: none; margin-top: 8px; }
+    .course-list li { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1F5; font-size: 0.95rem; }
+    .course-list li:last-child { border-bottom: none; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); margin-top: 7px; flex-shrink: 0; }
+    .course-code { font-size: 0.75rem; font-weight: 600; color: var(--sky); letter-spacing: 0.8px; display: block; }
+
+    /* SKILLS */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .skill-pill { padding: 7px 16px; background: var(--white); border: 1px solid #DDE4EC; border-radius: 20px; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+    .skill-pill.highlight { background: var(--frost); border-color: var(--sky); color: var(--navy); }
+
+    /* WEBSITE / QR */
+    .link-box { background: var(--navy); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+    .link-box .url-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--frost); }
+    .link-box a { color: var(--gold); font-size: 1rem; font-weight: 500; word-break: break-all; text-decoration: none; }
+    .link-box a:hover { text-decoration: underline; }
+    .qr-placeholder { width: 120px; height: 120px; background: var(--white); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; font-size: 0.7rem; color: var(--muted); text-align: center; padding: 10px; }
+    .qr-placeholder svg { opacity: 0.4; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--navy); color: var(--white); padding: 12px 24px; border-radius: 8px; font-size: 0.88rem; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform 0.3s ease, opacity 0.3s ease; opacity: 0; z-index: 999; white-space: nowrap; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 32px 24px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid #DDE4EC; }
+
+    @media (max-width: 500px) {
+      nav a { padding: 12px 10px; font-size: 0.7rem; }
+      .link-box { padding: 20px; }
+      .input-form { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="avatar">🎓</div>
+    <h1 id="heroName">Your Full Name</h1>
+    <p class="subtitle" id="heroSubtitle">Computer Science · Level 100</p>
+    <span class="badge">CSC 102 — Student Profile</span>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#skills">Skills</a>
+    <a href="#website">Website</a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Personal Information</div>
+    <h2>About Me</h2>
+    <p>Fill in your details below and click <strong>Apply</strong> — your profile will update instantly.</p>
+
+    <!-- INPUT FORM -->
+    <div class="input-form">
+      <h3>Enter Your Details <span>Live Preview</span></h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="inp-name">Full Name</label>
+          <input id="inp-name" type="text" placeholder="e.g. Amara Osei" />
+        </div>
+        <div class="field">
+          <label for="inp-id">Matriculation Number</label>
+          <input id="inp-id" type="text" placeholder="e.g. MAT/2024/0123" />
+        </div>
+        <div class="field">
+          <label for="inp-dept">Department</label>
+          <input id="inp-dept" type="text" placeholder="e.g. Computer Science" />
+        </div>
+        <div class="field">
+          <label for="inp-level">Level</label>
+          <input id="inp-level" type="text" placeholder="e.g. 100" />
+        </div>
+        <div class="field">
+          <label for="inp-email">Email</label>
+          <input id="inp-email" type="email" placeholder="e.g. you@university.edu" />
+        </div>
+        <div class="field">
+          <label for="inp-year">Academic Year</label>
+          <input id="inp-year" type="text" placeholder="e.g. 2025 / 2026" />
+        </div>
+      </div>
+      <button class="btn-apply" onclick="applyDetails()">Apply to Profile</button>
+    </div>
+
+    <!-- DISPLAY CARDS -->
+    <div class="info-grid">
+      <div class="info-card"><div class="label">Full Name</div><div class="value empty" id="card-name">Not entered yet</div></div>
+      <div class="info-card"><div class="label">Matriculation Number</div><div class="value empty" id="card-id">Not entered yet</div></div>
+      <div class="info-card"><div class="label">Department</div><div class="value empty" id="card-dept">Not entered yet</div></div>
+      <div class="info-card"><div class="label">Level</div><div class="value empty" id="card-level">Not entered yet</div></div>
+      <div class="info-card"><div class="label">Email</div><div class="value empty" id="card-email">Not entered yet</div></div>
+      <div class="info-card"><div class="label">Academic Year</div><div class="value empty" id="card-year">Not entered yet</div></div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="section-label">Academics</div>
+    <h2>Current Courses</h2>
+    <ul class="course-list">
+      <li><span class="dot"></span><div><span class="course-code">CSC 101</span>Introduction to Computer Science</div></li>
+      <li><span class="dot"></span><div><span class="course-code">CSC 102</span>Introduction to Web Technology</div></li>
+      <li><span class="dot"></span><div><span class="course-code">MTH 101</span>Elementary Mathematics I</div></li>
+      <li><span class="dot"></span><div><span class="course-code">ENG 101</span>Communication Skills</div></li>
+      <li><span class="dot"></span><div><span class="course-code">PHY 101</span>General Physics I</div></li>
+    </ul>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Competencies</div>
+    <h2>Skills &amp; Interests</h2>
+    <div class="skills-wrap">
+      <span class="skill-pill highlight">HTML &amp; CSS</span>
+      <span class="skill-pill highlight">Google Sites</span>
+      <span class="skill-pill">Problem Solving</span>
+      <span class="skill-pill">Microsoft Office</span>
+      <span class="skill-pill">Teamwork</span>
+      <span class="skill-pill">Python (Beginner)</span>
+      <span class="skill-pill">Research</span>
+      <span class="skill-pill">Communication</span>
+    </div>
+  </section>
+
+  <!-- WEBSITE & QR -->
+  <section id="website">
+    <div class="section-label">Assignment Submission</div>
+    <h2>My Google Site &amp; QR Code</h2>
+    <p>Below is the link to my Google Site and the QR code that leads directly to it.</p>
+    <div class="link-box">
+      <div>
+        <div class="url-label">Website URL</div>
+        <a href="https://sites.google.com/your-site-url" target="_blank">https://sites.google.com/your-site-url</a>
+      </div>
+      <div>
+        <div class="url-label" style="margin-bottom:10px;">QR Code</div>
+        <div class="qr-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0D1B2A" stroke-width="1.5">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+            <line x1="14" y1="14" x2="14" y2="14.01"/><line x1="17" y1="14" x2="17" y2="14.01"/>
+            <line x1="20" y1="14" x2="20" y2="14.01"/><line x1="14" y1="17" x2="14" y2="17.01"/>
+            <line x1="17" y1="17" x2="20" y2="20"/>
+          </svg>
+          Paste your<br/>QR code here
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>CSC 102 Assignment &nbsp;·&nbsp; <strong id="footer-name">Your Full Name</strong> &nbsp;·&nbsp; 2026</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Profile updated successfully!</div>
+
+  <script>
+    function applyDetails() {
+      const fields = [
+        { input: 'inp-name',  card: 'card-name',  hero: 'heroName',     footer: 'footer-name' },
+        { input: 'inp-id',    card: 'card-id' },
+        { input: 'inp-dept',  card: 'card-dept' },
+        { input: 'inp-level', card: 'card-level' },
+        { input: 'inp-email', card: 'card-email' },
+        { input: 'inp-year',  card: 'card-year' },
+      ];
+
+      fields.forEach(f => {
+        const val = document.getElementById(f.input).value.trim();
+        const card = document.getElementById(f.card);
+        if (val) {
+          card.textContent = val;
+          card.classList.remove('empty');
+        } else {
+          card.textContent = 'Not entered yet';
+          card.classList.add('empty');
+        }
+        if (f.hero) {
+          document.getElementById(f.hero).textContent = val || 'Your Full Name';
+        }
+        if (f.footer) {
+          document.getElementById(f.footer).textContent = val || 'Your Full Name';
+        }
+      });
+
+      // Update hero subtitle with dept + level
+      const dept = document.getElementById('inp-dept').value.trim();
+      const level = document.getElementById('inp-level').value.trim();
+      const subtitle = [dept || 'Computer Science', level ? 'Level ' + level : 'Level 100'].join(' · ');
+      document.getElementById('heroSubtitle').textContent = subtitle;
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Allow pressing Enter in any input to apply
+    document.querySelectorAll('.field input').forEach(input => {
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') applyDetails(); });
+    });
+  </script>
+</body>
+</html>
